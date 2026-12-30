@@ -1,0 +1,39 @@
+{
+  "url": "https://promocao3d.com",
+  "gscCode": "",
+  "indexNowKey": "5d85b7b0bc78e37976849036c811066d",
+  "disallow": [
+    "/admin",
+    "/admin-dash"
+  ],
+  "pages": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/expedicao",
+      "title": "Expedição pelas GREs de Pernambuco | Promoção 3D",
+      "description": "Mapa interativo da pesquisa de campo da Promoção 3D nas 16 GREs de Pernambuco, com fotos e histórias de cada escola visitada."
+    },
+    {
+      "path": "/saiba-mais",
+      "title": "Saiba mais sobre a política | Promoção 3D",
+      "description": "As três dimensões da Promoção 3D, as metodologias para a escola, a base legal e os municípios que já sancionaram a política."
+    },
+    {
+      "path": "/blog",
+      "title": "Blog | Promoção 3D",
+      "description": "Artigos de Eliabi Pereira sobre doação de sangue, leite materno, órgãos e políticas públicas de saúde e educação."
+    },
+    {
+      "path": "/agente",
+      "title": "Agente IA | Promoção 3D",
+      "description": "Converse com o assistente oficial da Promoção 3D: dúvidas sobre doação de sangue, órgãos e leite humano e planos de aula."
+    },
+    {
+      "path": "/app",
+      "title": "App Memória e Vida | Promoção 3D",
+      "description": "Baixe o Memória e Vida, jogo da memória educativo sobre doação de sangue, órgãos e leite humano. Android, gratuito e offline."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Depois de cada publicação, avisa Bing e outros buscadores do IndexNow quais páginas mudaram.
+# O Google não usa IndexNow: para ele valem o sitemap e o Search Console.
+name: Avisar buscadores
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avisar-buscadores
+  cancel-in-progress: true
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar a publicação terminar
+        run: sleep 180
+      - name: Enviar as páginas do sitemap
+        run: |
+          URL=$(jq -r .url site.json); KEY=$(jq -r .indexNowKey site.json); HOST=${URL#https://}
+          if [ "$(curl -fsSL "$URL/$KEY.txt" || true)" != "$KEY" ]; then
+            echo "::warning::A chave ainda não está no ar em $URL. Rode de novo mais tarde."; exit 0
+          fi
+          curl -fsSL "$URL/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -s \
+            --arg host "$HOST" --arg key "$KEY" --arg loc "$URL/$KEY.txt" \
+            '{host: $host, key: $key, keyLocation: $loc, urlList: .}' > pedido.json
+          cat pedido.json
+          curl -sS -o resposta.txt -w 'IndexNow respondeu %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' \
+            --data @pedido.json https://api.indexnow.org/indexnow
+          cat resposta.txt
